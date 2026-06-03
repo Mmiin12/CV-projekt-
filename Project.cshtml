@@ -1,0 +1,137 @@
+﻿@using GruppProjekt_Grupp16_CV.ModelHelper;
+@model ProjectCreateViewModel;
+
+<link rel="stylesheet" href="~/css/projectCreate.css" asp-append-version="true" />
+
+<div class="container centred">
+	<div class="row space">
+		<div class="col-lg-6 col-12">
+			<h2>Skapa project</h2>
+			<div asp-validation-summary="All" class="text-danger"></div>
+			<form asp-action="CreateProject" asp-controller="Project" method="post">
+				<div class="row form-group space">
+					<div class="col-12 col-lg-3">
+						<label>Titel:</label>
+					</div>
+					<div class="col-12 col-lg-9">
+						<input class="form-control" asp-for="@Model.projectValidate.Title" />
+					</div>
+				</div>
+				<div class="row form-group space">
+					<div class="col-12 col-lg-3">
+						<label>Beskrivning:</label>
+					</div>
+					<div class="col-12 col-lg-9">
+						<textarea class="form-control" asp-for="@Model.projectValidate.Description"></textarea>
+					</div>
+				</div>
+				<div class="row form-group space">
+					<div class="col-12 col-lg-3">
+						<input type="submit" class="btn btn-primary form-control" value="Skapa" />
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+	<hr />
+	<div class="row space">
+		<div class="col-lg-6 col-12">
+			<h2>Dina project</h2>
+			@if (Model.userProjects.Count == 0)
+			{
+				<span>Du har inte skapat några project!</span>
+			}
+			@foreach(var userProject in Model.userProjects)
+			{
+				<div class="row">
+					<input type="hidden" name="id" value="@userProject.Id" />
+					<div class="col-10">
+						<h3>@userProject.Title</h3>
+						@{
+							string collab = string.Join(", ", (
+								from userCollab in userProject.UserProject
+								where !userCollab.UserObject.Deactivated
+								select userCollab.UserObject.UserName
+							).ToList());
+
+							if(collab.Length > 0)
+							{
+								collab += ", ";
+							}
+							collab += userProject.CreatorObject.UserName;
+
+							<h5><b>medarbetare: @collab</b></h5>
+						}
+						<p>@userProject.Description</p>
+					</div>
+					<div class="col-2">
+						<a asp-action="ProjectEdit" asp-route-id="@userProject.Id" asp-controller="Project" class="btn btn-primary">
+							Ändra
+						</a>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+	<hr />
+	<div class="row space">
+		<div class="col-lg-6 col-12">
+			<h2>Gå med project</h2>
+			@if (Model.excludedUserProjects.Count == 0)
+			{
+				<span>Ingen har skapat några project!</span>
+			}
+			@foreach ((var userProject, var i) in Model.excludedUserProjects.Select((item, i) => (item, i)))
+			{
+				<form asp-action="CollabProject" asp-controller="Project" method="post">
+					<div class="row">
+						<input type="hidden" name="id" value="@userProject.Id" />
+						<div class="col-10">
+							<h3>@userProject.Title</h3>
+							@{
+								string collab = string.Join(", ", (
+										from userCollab in userProject.UserProject
+										where !userCollab.UserObject.Deactivated
+										select userCollab.UserObject.UserName
+									).ToList());
+
+								if (collab.Length > 0)
+								{
+									collab += ", ";
+								}
+								collab += userProject.CreatorObject.UserName;
+
+								<h5><b>medarbetare: @collab</b></h5>
+							}
+							<p>@userProject.Description</p>
+						</div>
+						<div class="col-2">
+							@{
+								@using Microsoft.AspNetCore.Identity;
+								@using System.Security.Claims;
+
+								var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+								List<UserProject> insideProject = (
+									from project in userProject.UserProject
+									where project.UserId == userId
+									select project
+								).ToList();
+
+								if(insideProject.Count == 0)
+								{
+									<input type="submit" name="state" value="Gå med" class="btn btn-primary" />
+
+								}
+								else
+								{
+									<input type="submit" name="state" value="Lämna" class="btn btn-danger" />
+								}
+							}
+						</div>
+					</div>
+				</form>
+			}
+		</div>
+	</div>
+</div>

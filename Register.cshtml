@@ -1,0 +1,89 @@
+﻿@model Models.UserRegisterValidate;
+
+@{
+	ViewData["Title"] = "Registera";
+}
+
+<div class="col-lg-6 col-12">
+	<h2>Registera Konto</h2>
+	<div asp-validation-summary="All" class="text-danger"></div>
+	<form method="post" asp-action="Register" enctype="multipart/form-data">
+		<div class="form-group row space">
+			<div class="col-4">
+				<label>Namn:</label>
+			</div>
+			<div class="col-sm-6">
+				<input asp-for="UserName" class="form-control" />
+			</div>
+		</div>
+		<div class="form-group row space">
+			<div class="col-4">
+				<label>Telefonnummer:</label>
+			</div>
+			<div class="col-sm-6">
+				<input asp-for="PhoneNumber" class="form-control" />
+			</div>
+		</div>
+		<div class="form-group row space">
+			<div class="col-4">
+				<label>Adress:</label>
+			</div>
+			<div class="col-sm-6">
+				<input asp-for="Adress" class="form-control" />
+			</div>
+		</div>
+		<div class="form-group row space">
+			<div class="col-4">
+				<label>Profilbild: </label>
+			</div>
+			<div class="col-sm-6">
+				<input type="file" asp-for="ProfilePicture" class="form-control" />
+			</div>
+		</div>
+		<div class="form-group row space">
+			<div class="col-4">
+				<label>Email:</label>
+			</div>
+			<div class="col-sm-6">
+				<input asp-for="Email" class="form-control" />
+			</div>
+		</div>
+		<div class="form-group row space">
+			<div class="col-4">
+				<label>Bekräfta Email:</label>
+			</div>
+			<div class="col-sm-6">
+				<input asp-for="ConfirmEmail" class="form-control" />
+			</div>
+		</div>
+		<div class="form-group row space">
+			<div class="col-4">
+				<label>Lösenord:</label>
+			</div>
+			<div class="col-sm-6">
+				<input asp-for="Password" class="form-control" />
+			</div>
+		</div>
+		<div class="form-group row space">
+			<div class="col-4">
+				<label>Bekräfta Lösenord:</label>
+			</div>
+			<div class="col-sm-6">
+				<input asp-for="ConfirmPassword" class="form-control" />
+			</div>
+		</div>
+		<div class="form-group row space">
+			<div class="col-4">
+				<label>Offentlig: </label>
+			</div>
+			<div class="col-6">
+				<input asp-for="Status" type="checkbox" checked="checked" />
+			</div>
+		</div>
+		<div class="form-group row space">
+			<div class="col-sm-6">
+				<button type="submit" class="btn btn-primary">Registera</button>
+			</div>
+		</div>
+	</form>
+</div>

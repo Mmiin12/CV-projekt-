@@ -1,0 +1,153 @@
+html {
+  font-size: 14px;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    min-width:400px;
+    margin-bottom: 60px;
+}
+
+#search-button-validation {
+    top: 50px;
+    width: 200px;
+    height: 200px;
+    padding: 10px;
+    position: absolute;
+    background-color: white;
+    border: 2px solid #dddddd;
+    border-radius: 10px;
+}
+
+
+.icon-button {
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    border: 2px solid #dddddd;
+    color: #555555;
+    margin-left: 20px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.icon-button:hover {
+    color:red;
+}
+
+#total-messages {
+    height:20px;
+    width:20px;
+    border-radius:50%;
+    background-color:#FF0000;
+    color:white;
+    position: relative;
+    left:20px;
+    top:-30px;
+    text-align:center;
+    font-size:12px;
+}
+
+.button {
+    width: 200px;
+    height: 30px;
+    background-color: white;
+    border: 3px solid #dddddd;
+    border-radius:5px;
+
+    text-decoration:none;
+    color:black;
+
+    font-weight: 700;
+}
+
+.button:hover {
+    color:gray;
+    border: 3px solid #bbbbbb;
+}
+
+.button:active {
+    color: lightgray;
+    border: 3px solid #999999;
+}
+
+.centered {
+    width:100%;
+    display:flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.center-around {
+    display: flex;
+    justify-content:space-around;
+}
+
+.center-items {
+    display: flex;
+    align-items: center;
+}
+
+.space {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.space-side {
+    margin-left:10px;
+    margin-right:10px;
+}
+
+
+input {
+    width:100%;
+}
+
+input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #d70f0f;
+}
+
+a {
+    color: #d70f0f;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #bf0e0e;
+    font-weight: 700;
+}
+
+.center-text {
+    text-align: center;
+}
+
+.icon-image {
+    margin: auto;
+    width: 300px;
+}
+
+.profile-img {
+    width: 200px;
+    border-radius: 50%;
+    padding: 10px;
+    margin:0;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
